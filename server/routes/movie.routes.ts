@@ -1,10 +1,18 @@
-// server/routes/movie.routes.ts
-import { Router } from 'express';
-import { getMovies, getMovieById } from '../controllers/movie.controller';
+const express = require('express');
+const router = express.Router();
+const movieController = require('../controllers/movie.controller');
 
-const router = Router();
+// CRUD routes
+router.get('/', movieController.getAllMovies);
+router.get('/:id', movieController.getMovieById);
+router.post('/', movieController.createMovie);
+router.put('/:id', movieController.updateMovie);
+router.delete('/:id', movieController.deleteMovie);
 
-router.get('/movies', getMovies);             // Route to get all movies
-router.get('/movies/:id', getMovieById);      // Route to get a movie by ID
+// Stream route
+router.get('/:id/stream', movieController.streamMovie);
 
-export default router;
+// Search route
+router.get('/search', movieController.searchMovies);
+
+module.exports = router;
